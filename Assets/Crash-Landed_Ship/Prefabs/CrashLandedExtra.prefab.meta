@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3b7fea000d53a334788dec097538365a
+timeCreated: 1555657058
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Prefabs/CrashLandedExtra.prefab
+  uploadId: 306415

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 957ff409604eaae42bb2d6524e79d808
+timeCreated: 1456661879
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Materials/CrashLandedShip.mat
+  uploadId: 306415

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 49d6de76dcf2cc241986a40017511f69
+timeCreated: 1456661880
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Meshes/Materials/Shipwreck.mat
+  uploadId: 306415

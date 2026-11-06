@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 53ec63132d8c9e7408b59e3ddfaec123
+timeCreated: 1535531071
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Scripts/SmoothCameraOrbit.cs
+  uploadId: 306415

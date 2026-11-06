@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a72c18f983d1ea540a46f67faf7160ea
+timeCreated: 1555657855
+licenseType: Store
+DefaultImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Scenes/Crash-Land_Transparency.unity
+  uploadId: 306415

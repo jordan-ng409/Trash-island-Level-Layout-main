@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 952b355028e16864b93c131d75fa94e0
+timeCreated: 1456668499
+licenseType: Store
+TextScriptImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/README.txt
+  uploadId: 306415

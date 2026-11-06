@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 737d877ab89b2bc469b80ee2603455ca
+timeCreated: 1456661884
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Materials/SoilCrash_Site.mat
+  uploadId: 306415

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8b68302ee03a04247ace3fcab39a13aa
+timeCreated: 1555657435
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 57065
+  packageName: Crash-landed ship
+  packageVersion: 1.3
+  assetPath: Assets/Crash-Landed_Ship/Materials/TestTerrainTexture.mat
+  uploadId: 306415
