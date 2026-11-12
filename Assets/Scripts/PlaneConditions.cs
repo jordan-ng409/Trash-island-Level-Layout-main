@@ -1,3 +1,5 @@
+// Written by Jordan Ng 
+
 using UnityEngine;
 
 public class Ship : MonoBehaviour
@@ -9,15 +11,14 @@ public class Ship : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         bool hasAllParts = gameManager.partsCollected >= gameManager.totalParts;
-        bool dogOk = !gameManager.requireDog || gameManager.hasDog;
 
-        if (hasAllParts && dogOk)
+        if (hasAllParts && gameManager.hasDog)
         {
             gameManager.WinGame();
         }
         else if (!hasAllParts)
         {
-            gameManager.ShowMessage("The ship needs more parts.");
+            gameManager.ShowMessage("The plane needs more parts.");
         }
         else
         {

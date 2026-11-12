@@ -8,7 +8,7 @@ public enum GameState { Intro, Playing, Won, Lost }
 
 public class GameManager : MonoBehaviour
 {
-    public GameState state = GameState.Intro;
+    public GameState state = GameState.Intro; 
     public int partsCollected = 0;
     public int totalParts = 5;
     public bool hasDog = false;
@@ -16,19 +16,38 @@ public class GameManager : MonoBehaviour
 
     public int partsForDog = 3;        // how many parts before the dog appears
     public GameObject dog;             // the dog object in the scene
+
+    public Transform[] dogSpawnPoints;   // the 4 possible dog locations
     bool dogSpawned = false;
     bool readyToReturn = false;
+
+    // These are the methods for the in-game text
     public TextMeshProUGUI partsText;
     public TextMeshProUGUI messageText;
     public ObjectiveManager objectiveManager;
+    public WinScreen winScreen;
 
+    //Audio methods
+    public AudioSource audioSource;
+    public AudioClip pickupSound;
+    public AudioClip dogSpawnSound;
+    public AudioClip dogFoundSound;
     float messageTimer = 0f;           // counts down so messages disappear
+
 
     void Start()
     {
         UpdatePartsText();
         messageText.text = "";
-        dog.SetActive(false);          // hide the dog until we have enough parts
+
+        // Pick one of the dog spawn points at random and move the dog there
+        if (dogSpawnPoints.Length > 0)
+        {
+            int index = Random.Range(0, dogSpawnPoints.Length);
+            dog.transform.position = dogSpawnPoints[index].position;
+        }
+
+        dog.SetActive(false);   // still hidden until enough parts are found
     }
 
     void Update()
@@ -48,16 +67,19 @@ public class GameManager : MonoBehaviour
     {
         partsCollected++;
         UpdatePartsText();
+        PlaySound(pickupSound); //plays on every part including the third
 
         // Spawn the dog once we reach the target (only once)
         if (partsCollected >= partsForDog && !dogSpawned)
         {
             dogSpawned = true;
             dog.SetActive(true);
+            PlaySound(dogSpawnSound);
+            PlaySound(pickupSound); // these sounds will play together
             ShowMessage("Oh? You hear barking! Your dog is on the island!");
             objectiveManager.CompleteObjective();
         }
-
+    
         // All parts found, but the dog hasn't been found yet
         if (partsCollected >= totalParts && !hasDog)
         {
@@ -70,6 +92,7 @@ public class GameManager : MonoBehaviour
     public void FindDog()
     {
         hasDog = true;
+        PlaySound(dogFoundSound);
         ShowMessage("You have reunited with your dog.");
 
         // Dog found first, so parts are still missing
@@ -102,12 +125,22 @@ public class GameManager : MonoBehaviour
         messageTimer = 4f;             // show for 4 seconds
     }
 
+    // Plays a sound once, and does nothing if no clip is assigned
+    void PlaySound(AudioClip clip)
+    {
+        if (clip != null) // means a missing clip wont cause an error
+        {
+            audioSource.PlayOneShot(clip); // this lets sounds overlap so quick pickups dont cut each other off. 
+        }
+    }
 
+    //Condition for winning the game and displays the win screen
     public void WinGame()
     {
         state = GameState.Won;
         objectiveManager.CompleteObjective();   // moves to "Escape!"
-        messageText.text = "You escaped the island!";
-        messageTimer = 0f;             // keep the win message on screen
+        messageText.text = "";                  // clear the message, the win screen replaces it
+        messageTimer = 0f;
+        winScreen.Show();
     }
 }

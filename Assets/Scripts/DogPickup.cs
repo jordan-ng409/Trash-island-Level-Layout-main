@@ -1,3 +1,5 @@
+// Written by Jordan Ng 
+
 using UnityEngine;
 
 public class DogPickup : MonoBehaviour
