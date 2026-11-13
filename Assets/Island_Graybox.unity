@@ -616,6 +616,9 @@ MonoBehaviour:
   followDistance: 2.5
   turnSpeed: 8
   groundOffset: 0.1
+  animator: {fileID: 1540616741}
+  speedParameter: Speed
+  walkBoolParameter: 
 --- !u!1 &205344802
 GameObject:
   m_ObjectHideFlags: 0
@@ -4251,6 +4254,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 520251556}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1540616741 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3199300746748862704, guid: 2658abc5fee3a7548a90543920743983, type: 3}
+  m_PrefabInstance: {fileID: 987232257}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1615156161
 GameObject:
   m_ObjectHideFlags: 0

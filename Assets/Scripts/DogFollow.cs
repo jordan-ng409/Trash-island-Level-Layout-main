@@ -9,6 +9,10 @@ public class DogFollow : MonoBehaviour
     public float turnSpeed = 8f;
     public float groundOffset = 0.1f;    // raise this if the dog sinks into the ground
 
+    public Animator animator;                      // the dog model's Animator
+    public string speedParameter = "Speed";        // Float parameter name, or leave empty
+    public string walkBoolParameter = "";          // Bool parameter name, or leave empty
+
     Transform player;
     bool following = false;
 
@@ -23,15 +27,27 @@ public class DogFollow : MonoBehaviour
     {
         if (!following || player == null) return;
 
-        // Direction to the player, kept flat on the ground
+        bool moving = false;
+
         Vector3 toPlayer = player.position - transform.position;
         toPlayer.y = 0f;
 
         if (toPlayer.magnitude > followDistance)
         {
+            moving = true;
             Vector3 direction = toPlayer.normalized;
             transform.position += direction * speed * Time.deltaTime;
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), turnSpeed * Time.deltaTime);
+        }
+
+        // Tell the Animator what the dog is doing
+        if (animator != null)
+        {
+            if (speedParameter != "")
+                animator.SetFloat(speedParameter, moving ? speed : 0f);
+
+            if (walkBoolParameter != "")
+                animator.SetBool(walkBoolParameter, moving);
         }
 
         // Keep the dog standing on the ground
