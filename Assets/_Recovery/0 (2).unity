@@ -1090,9 +1090,9 @@ MonoBehaviour:
   objectiveManager: {fileID: 577919824}
   winScreen: {fileID: 714612366}
   audioSource: {fileID: 336491326}
-  pickupSound: {fileID: 8300000, guid: 00a2f4e1faf9829448b9f78361c9c726, type: 3}
-  dogSpawnSound: {fileID: 8300000, guid: 95b6b99bb778b4d439619589eba17c6d, type: 3}
-  dogFoundSound: {fileID: 8300000, guid: 37dc0c76ed3bbc54aae75bdf7efdfe3e, type: 3}
+  pickupSound: {fileID: 8300000, guid: f56454b3b95fa7e43aab1a306bbf3975, type: 3}
+  dogSpawnSound: {fileID: 8300000, guid: 13c49d5896a7e5d43abde4835906af5a, type: 3}
+  dogFoundSound: {fileID: 8300000, guid: 179029ea504a68848a09da290bb01a51, type: 3}
 --- !u!4 &336491325
 Transform:
   m_ObjectHideFlags: 0
