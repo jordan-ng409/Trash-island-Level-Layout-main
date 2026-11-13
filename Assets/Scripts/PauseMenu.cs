@@ -2,22 +2,31 @@
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
     public GameManager gameManager;
 
+    public Button resumeButton;
+    public Button mainMenuButton;
+    public Button quitButton;
+
     bool isPaused = false;
 
     void Start()
     {
         pausePanel.SetActive(false);   // hidden at the start
+
+        // Connect the buttons to their methods
+        resumeButton.onClick.AddListener(Resume);
+        mainMenuButton.onClick.AddListener(GoToMainMenu);
+        quitButton.onClick.AddListener(QuitGame);
     }
 
     void Update()
     {
-        // Esc or P toggles the menu (P is handy because the editor uses Esc too)
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
             if (isPaused)
@@ -29,14 +38,14 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
-        // Don't pause on the win screen
-        if (gameManager.state == GameState.Won) return;
+        // No pausing on the intro or win screens
+        if (gameManager.state == GameState.Won || gameManager.state == GameState.Intro) return;
 
         isPaused = true;
         pausePanel.SetActive(true);
-        Time.timeScale = 0f;             // freezes physics and anything using Time.deltaTime
-        AudioListener.pause = true;      // pauses sounds
-        Cursor.lockState = CursorLockMode.None;   // frees the mouse for the buttons
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
@@ -46,19 +55,19 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        Cursor.lockState = CursorLockMode.Locked;   // movement script locks it
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     public void GoToMainMenu()
     {
-        Time.timeScale = 1f;             // always reset before loading a scene
+        Time.timeScale = 1f;   // always reset before loading a scene
         AudioListener.pause = false;
         SceneManager.LoadScene("MainMenu");
     }
 
     public void QuitGame()
     {
-        Application.Quit();              // does nothing inside the editor, only in a built game
+        Application.Quit();   // only works in a built game
     }
 }
