@@ -6,7 +6,7 @@ public class LedgeDetector : MonoBehaviour
 {
     [Header("Detection")]
     [SerializeField] public float chestHeight = 1.0f;
-    [SerializeField] public float wallDistance = 0.8f;
+    [SerializeField] public float wallDistance = 0.6f;
     [SerializeField] public float reachHeight = 2.0f;
     [SerializeField] public float ledgeDepth = 0.6f;
 

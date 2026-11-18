@@ -93,7 +93,7 @@ public class MovementScript : MonoBehaviour
     {
         return IsGrounded() && Time.time >= nextJumpTime;
     }
-    
+
 
 
    bool IsGrounded()
