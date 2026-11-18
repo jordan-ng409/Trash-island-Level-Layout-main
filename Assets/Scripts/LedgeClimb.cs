@@ -1,3 +1,5 @@
+// Written by Gatai
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,13 +9,13 @@ using UnityEngine.InputSystem;
 public class LedgeClimb : MonoBehaviour
 {
     [Header("Hanging")]
-    [SerializeField]public float hangOffset = 1.7f;
-    [SerializeField]public float hangDistance = 0.4f;
+    [SerializeField] public float hangOffset = 1.7f;
+    [SerializeField] public float hangDistance = 0.4f;
 
     [Header("Climbing")]
-    [SerializeField]public float climbSpeed = 3f;
-    [SerializeField]public float climbForward = 0.6f;
-    [SerializeField]public float regrabDelay = 0.5f;
+    [SerializeField] public float climbSpeed = 3f;
+    [SerializeField] public float climbForward = 0.6f;
+    [SerializeField] public float regrabDelay = 0.5f;
 
     [SerializeField] private Rigidbody rb;
     [SerializeField] private MovementScript movement;
@@ -27,7 +29,7 @@ public class LedgeClimb : MonoBehaviour
     [SerializeField] private bool isClimbing;
     [SerializeField] private float nextGrabTime;
 
-   
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -47,12 +49,12 @@ public class LedgeClimb : MonoBehaviour
         {
             HangInput();
         }
-            
+
         else if (CanGrab())
         {
             Grab();
         }
-           
+
 
     }
     bool CanGrab()

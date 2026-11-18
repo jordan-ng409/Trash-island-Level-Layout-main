@@ -1,24 +1,25 @@
-using UnityEditor.ShaderGraph.Internal;
+// Written by Gatai
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody),typeof(CapsuleCollider))]
+[RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class MovementScript : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField]public float horizontalInput;
+    [SerializeField] public float horizontalInput;
     [SerializeField] public float verticalInput;
     [SerializeField] public float moveSpeed = 5f;
     [SerializeField] public float sprintSpeed = 9f;
     [SerializeField] public float crouchSpeed = 2.5f;
 
- 
+
     [SerializeField] public float standingHeight = 1.5f;
     [SerializeField] public float crouchHeight = 1.0f;
 
     [SerializeField] private CapsuleCollider capsuleCollider;
     [SerializeField] public float turnSpeed = 10f;
-    
+
     [Header("Jump and Fall")]
     [SerializeField] public float jumpForce = 5f;
     [SerializeField] public float gravityMultiplier = 10f;
@@ -94,17 +95,18 @@ public class MovementScript : MonoBehaviour
     }
 
 
-    bool IsGrounded()
+
+   bool IsGrounded()
     {
-        return Physics.Raycast(transform.position + Vector3.up * 0.3f, Vector3.down * 0.6f);
+        return Physics.Raycast(transform.position + Vector3.up * 0.3f, Vector3.down, 0.5f, ~0, QueryTriggerInteraction.Ignore);
     }
 
-    void Move()
+        void Move()
     {
         float currentSpeed = moveSpeed;
         if (isCrouching())
             currentSpeed = crouchSpeed;
-        else if(IsSprinting())
+        else if (IsSprinting())
             currentSpeed = sprintSpeed;
         Vector3 Input = GetMovementInput();
         Vector3 moveDir = transform.forward * Input.z + transform.right * Input.x;
@@ -126,9 +128,9 @@ public class MovementScript : MonoBehaviour
     bool isCrouching()
     {
         return Keyboard.current.cKey.isPressed;
-    } 
-   
-    
+    }
+
+
     void Crouch()
     {
         float targetHeight = standingHeight;
@@ -136,11 +138,11 @@ public class MovementScript : MonoBehaviour
         {
             targetHeight = crouchHeight;
         }
-           
-        
+
+
         capsuleCollider.height = targetHeight;
         capsuleCollider.center = new Vector3(0f, targetHeight / 2f, 0f);
     }
 
-    
+
 }

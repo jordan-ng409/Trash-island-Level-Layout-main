@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
     public int partsForDog = 3;        // how many parts before the dog appears
     public GameObject dog;             // the dog object in the scene
 
+    public float dogGroundOffset = 0.1f;   // raise this if the dog sinks into the ground
+
     public Transform[] dogSpawnPoints;   // the 4 possible dog locations
     bool dogSpawned = false;
     bool readyToReturn = false;
@@ -44,10 +46,17 @@ public class GameManager : MonoBehaviour
         if (dogSpawnPoints.Length > 0)
         {
             int index = Random.Range(0, dogSpawnPoints.Length);
-            dog.transform.position = dogSpawnPoints[index].position;
-        }
+            Vector3 pos = dogSpawnPoints[index].position;
 
-        dog.SetActive(false);   // still hidden until enough parts are found
+            // Shoot a ray down from above and place the dog on whatever it hits
+            RaycastHit hit;
+            if (Physics.Raycast(pos + Vector3.up * 50f, Vector3.down, out hit, 200f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                pos = hit.point + Vector3.up * dogGroundOffset;
+            }
+
+            dog.transform.position = pos;
+        }
     }
 
     void Update()

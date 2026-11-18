@@ -19,7 +19,18 @@ public class PartSpawner : MonoBehaviour
             if (available.Count == 0) break;   // ran out of spawn points
 
             int index = Random.Range(0, available.Count);
-            Instantiate(partPrefab, available[index].position, Quaternion.identity);
+            
+            Vector3 pos = available[index].position;
+
+            // Shoot a ray down from above and place the part on whatever it hits
+            RaycastHit hit;
+            if (Physics.Raycast(pos + Vector3.up * 50f, Vector3.down, out hit, 200f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                pos = hit.point + Vector3.up * 0.5f;   // half a unit above the ground
+            }
+
+            Instantiate(partPrefab, pos, Quaternion.identity);
+
             available.RemoveAt(index);          // can't pick the same point twice
         }
     }
