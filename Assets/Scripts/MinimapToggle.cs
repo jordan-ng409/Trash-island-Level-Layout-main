@@ -4,17 +4,24 @@ using UnityEngine;
 
 public class MinimapToggle : MonoBehaviour
 {
-    public GameObject minimap;      // the MinimapImage object (PlayerDot is its child)
+    public GameObject minimap;
+    public GameManager gameManager;
 
     void Start()
     {
-        minimap.SetActive(false);   // hidden until M is pressed
+        minimap.SetActive(false);
     }
 
     void Update()
     {
-        // Show only while M is held, and never while the game is paused
-        bool show = Input.GetKey(KeyCode.M) && Time.timeScale > 0f;
-        minimap.SetActive(show);
+        // The map only works while playing and not paused
+        bool canShow = Time.timeScale > 0f && gameManager.state == GameState.Playing;
+
+        if (canShow && Input.GetKeyDown(KeyCode.M))
+        {
+            gameManager.mapOpens++;
+        }
+
+        minimap.SetActive(canShow && Input.GetKey(KeyCode.M));
     }
 }

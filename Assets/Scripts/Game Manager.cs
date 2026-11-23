@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     public int totalParts = 5;
     public bool hasDog = false;
     public bool requireDog = false;
+    public float timePlayed = 0f;   // seconds spent playing
+    public int mapOpens = 0;        // how many times the minimap was opened
 
     public int partsForDog = 3;        // how many parts before the dog appears
     public GameObject dog;             // the dog object in the scene
@@ -61,14 +63,16 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        // Clear the message after a few seconds
+        // Count time only while the game is being played
+        if (state == GameState.Playing)
+        {
+            timePlayed += Time.deltaTime;
+        }
+
         if (messageTimer > 0)
         {
             messageTimer = messageTimer - Time.deltaTime;
-            if (messageTimer <= 0)
-            {
-                messageText.text = "";
-            }
+            if (messageTimer <= 0) messageText.text = "";
         }
     }
 
@@ -150,6 +154,6 @@ public class GameManager : MonoBehaviour
         objectiveManager.CompleteObjective();   // moves to "Escape!"
         messageText.text = "";                  // clear the message, the win screen replaces it
         messageTimer = 0f;
-        winScreen.Show();
+        winScreen.Show(timePlayed, mapOpens);
     }
 }

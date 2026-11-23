@@ -13,6 +13,12 @@ public class PauseMenu : MonoBehaviour
     public Button mainMenuButton;
     public Button quitButton;
 
+    bool Clicked(Button button, Vector2 mouse)
+    {
+        RectTransform rect = button.GetComponent<RectTransform>();
+        return RectTransformUtility.RectangleContainsScreenPoint(rect, mouse, null);
+    }
+
     bool isPaused = false;
 
     void Start()
@@ -27,6 +33,21 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (isPaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        if (isPaused && Input.GetMouseButtonDown(0))
+        {
+            Vector2 mouse = Input.mousePosition;
+
+            if (Clicked(resumeButton, mouse)) Resume();
+            else if (Clicked(mainMenuButton, mouse)) GoToMainMenu();
+            else if (Clicked(quitButton, mouse)) QuitGame();
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
             if (isPaused)
@@ -63,7 +84,7 @@ public class PauseMenu : MonoBehaviour
     {
         Time.timeScale = 1f;   // always reset before loading a scene
         AudioListener.pause = false;
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("Main_Menu");
     }
 
     public void QuitGame()

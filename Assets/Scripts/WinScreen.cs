@@ -1,20 +1,28 @@
 // Written by Jordan Ng
 
-using NUnit.Framework.Constraints;
 using UnityEngine;
+using TMPro;
 
 public class WinScreen : MonoBehaviour
 {
     public CanvasGroup panel;
-
-    // GameManager calls this when the player wins
+    public TextMeshProUGUI statsText;
 
     public AudioSource sound;
-    public void Show()
+    public void Show(float timeTaken, int mapOpens)
     {
-        panel.alpha = 1;              // fully visible right away
-        gameObject.SetActive(true);   // turn the panel on
+        int minutes = (int)(timeTaken / 60f);
+        int seconds = (int)(timeTaken % 60f);
+
+        string word = "times";
+        if (mapOpens == 1) word = "time";
+
+        statsText.text = "Time: " + minutes + ":" + seconds.ToString("00")
+                       + "\nMap opened: " + mapOpens + " " + word;
+
+        panel.alpha = 1;
+        gameObject.SetActive(true);
         sound.Play();
-        
     }
+
 }
