@@ -1,0 +1,64 @@
+using UnityEngine;
+
+namespace TrashIsland
+{
+    public class Player : Character, IDamageable
+    {
+        private float attackRange = 3f;
+        private int attackDamage = 25;
+        private float attackCooldown = 0.5f;
+        private float nextAttackTime = 0f;
+
+        private bool isDead = false;
+
+        private void Update()
+        {
+            if (isDead) return;
+
+            if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime)
+            {
+                nextAttackTime = Time.time + attackCooldown;
+                Attack();
+            }
+        }
+
+        private void Attack()
+        {
+            Collider[] hitObjects = Physics.OverlapSphere(transform.position, attackRange);
+
+            foreach (Collider hit in hitObjects)
+            {
+                // Skip the player itself
+                if (hit.GetComponentInParent<Player>() != null) continue;
+
+                IDamageable target = hit.GetComponentInParent<IDamageable>();
+
+                if (target != null)
+                {
+                    target.TakeDamage(attackDamage);
+                }
+            }
+        }
+
+        public void TakeDamage(int damage)
+        {
+            if (isDead) return;
+
+            FlashRed();
+            Health -= damage;
+            Debug.Log("Player Health: " + Health);
+
+            if (Health <= 0)
+            {
+                Die();
+            }
+        }
+
+        public override void Die()
+        {
+            isDead = true;
+            GetComponent<MovementScript>().enabled = false;   // stop moving
+            Debug.Log("Player was caught!");
+        }
+    }
+}
