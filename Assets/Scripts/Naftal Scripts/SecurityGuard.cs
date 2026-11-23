@@ -88,7 +88,7 @@ namespace TrashIsland
             if (playerObject != null)
             {
                 nextDamageTime = Time.time + damageCooldown;
-                playerObject.TakeDamage(10);
+                playerObject.TakeDamage(5);
                 Debug.Log("Guard caught you!");
             }
         }
