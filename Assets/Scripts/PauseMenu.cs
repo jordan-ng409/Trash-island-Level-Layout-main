@@ -60,7 +60,7 @@ public class PauseMenu : MonoBehaviour
     public void Pause()
     {
         // No pausing on the intro or win screens
-        if (gameManager.state == GameState.Won || gameManager.state == GameState.Intro) return;
+        if (gameManager.state == GameState.Won || gameManager.state == GameState.Lost || gameManager.state == GameState.Intro) return;
 
         isPaused = true;
         pausePanel.SetActive(true);

@@ -57,8 +57,24 @@ namespace TrashIsland
         public override void Die()
         {
             isDead = true;
-            GetComponent<MovementScript>().enabled = false;   // stop moving
-            Debug.Log("Player was caught!");
+            Debug.Log("Player.Die() called");
+
+            MovementScript movement = GetComponent<MovementScript>();
+            if (movement != null) movement.enabled = false;
+
+            Rigidbody rb = GetComponent<Rigidbody>();
+            if (rb != null) rb.linearVelocity = Vector3.zero;
+
+            GameManager gm = FindFirstObjectByType<GameManager>();
+            if (gm != null)
+            {
+                gm.LoseGame();
+            }
+            else
+            {
+                Debug.Log("No GameManager found");
+            }
         }
     }
+    
 }

@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI messageText;
     public ObjectiveManager objectiveManager;
     public WinScreen winScreen;
+    public LoseScreen loseScreen;
 
     //Audio methods
     public AudioSource audioSource;
@@ -156,4 +157,18 @@ public class GameManager : MonoBehaviour
         messageTimer = 0f;
         winScreen.Show(timePlayed, mapOpens);
     }
+
+    public void LoseGame()
+    {
+        Debug.Log("LoseGame called. State = " + state);
+        // Only happens once, and never after winning
+        if (state == GameState.Lost || state == GameState.Won) return;
+
+        state = GameState.Lost;
+        messageText.text = "";
+        messageTimer = 0f;
+        loseScreen.Show();
+    }
 }
+
+
