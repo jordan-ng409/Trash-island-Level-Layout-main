@@ -18,7 +18,10 @@ public class PartPickup : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             gameManager.CollectPart();
+            PlayerAnimation anim = other.GetComponentInParent<PlayerAnimation>();
+            if (anim != null) anim.PlayPickup();
             Destroy(gameObject);
         }
+
     }
 }
