@@ -9,7 +9,7 @@ namespace TrashIsland
 
         private float chaseRange = 8f;
         private float patrolSpeed = 2f;
-        private float chaseSpeed = 4f;
+        private float chaseSpeed = 6f;
         private bool isChasing = false;
 
         private NavMeshAgent agent;
