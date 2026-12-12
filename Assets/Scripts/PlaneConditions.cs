@@ -1,6 +1,9 @@
-// Written by Jordan Ng 
+// Written by Jordan Ng
 
 using UnityEngine;
+
+// The crashed plane. Wins the game when the player arrives with every part and the dog,
+// and otherwise tells the player what is still missing.
 
 public class Ship : MonoBehaviour
 {
@@ -18,11 +21,11 @@ public class Ship : MonoBehaviour
         }
         else if (!hasAllParts)
         {
-            gameManager.ShowMessage("The plane needs more parts.");
+            gameManager.ShowMessage("The plane needs more parts."); // Scenario A: you are only missing plane parts
         }
         else
         {
-            gameManager.ShowMessage("You can't leave without your dog.");
+            gameManager.ShowMessage("You can't leave without your dog."); // Scenario B: you have the plane parts but you are missing your dog
         }
     }
 }
