@@ -1,65 +1,54 @@
-//Written by Jordan Ng
+// Written by Jordan Ng
 
 using UnityEngine;
 using TMPro;
 
-
 public enum GameState { Intro, Playing, Won, Lost }
+
+// The Game manager is the central controller of the game.
+// It tracks the game state, collected parts and the dog,
+// drives the objective and message text, and triggers the win and lose screens.
 
 public class GameManager : MonoBehaviour
 {
-    public GameState state = GameState.Intro; 
+    const float MessageDuration = 4f;   // seconds a message stays on screen
+
+    [Header("Game state")]
+    public GameState state = GameState.Intro;
     public int partsCollected = 0;
     public int totalParts = 5;
     public bool hasDog = false;
-    public bool requireDog = false;
-    public float timePlayed = 0f;   // seconds spent playing
-    public int mapOpens = 0;        // how many times the minimap was opened
+    public float timePlayed = 0f;   // seconds spent playing, shown on the win screen
+    public int mapOpens = 0;        // times the minimap was opened, shown on the win screen
 
-    public int partsForDog = 3;        // how many parts before the dog appears
-    public GameObject dog;             // the dog object in the scene
+    [Header("Dog")]
+    public int partsForDog = 3;             // parts needed before the dog appears
+    public GameObject dog;                  // starts hidden in the scene
+    public float dogGroundOffset = 0.1f;    // raise this if the dog sinks into the ground
+    public Transform[] dogSpawnPoints;      // possible dog locations, one is picked at random
 
-    public float dogGroundOffset = 0.1f;   // raise this if the dog sinks into the ground
-
-    public Transform[] dogSpawnPoints;   // the 4 possible dog locations
-    bool dogSpawned = false;
-    bool readyToReturn = false;
-
-    // These are the methods for the in-game text
+    [Header("UI")]
     public TextMeshProUGUI partsText;
     public TextMeshProUGUI messageText;
     public ObjectiveManager objectiveManager;
     public WinScreen winScreen;
     public LoseScreen loseScreen;
 
-    //Audio methods
+    [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip pickupSound;
     public AudioClip dogSpawnSound;
     public AudioClip dogFoundSound;
-    float messageTimer = 0f;           // counts down so messages disappear
 
+    bool dogSpawned = false;
+    bool readyToReturn = false;
+    float messageTimer = 0f;   // counts down so messages disappear on their own
 
     void Start()
     {
         UpdatePartsText();
-        messageText.text = "";
-
-        // Pick one of the dog spawn points at random and move the dog there
-        if (dogSpawnPoints.Length > 0)
-        {
-            int index = Random.Range(0, dogSpawnPoints.Length);
-            Vector3 pos = dogSpawnPoints[index].position;
-
-            // Shoot a ray down from above and place the dog on whatever it hits
-            RaycastHit hit;
-            if (Physics.Raycast(pos + Vector3.up * 50f, Vector3.down, out hit, 200f, ~0, QueryTriggerInteraction.Ignore))
-            {
-                pos = hit.point + Vector3.up * dogGroundOffset;
-            }
-
-            dog.transform.position = pos;
-        }
+        ClearMessage();
+        PlaceDogAtRandomSpawnPoint();
     }
 
     void Update()
@@ -70,30 +59,38 @@ public class GameManager : MonoBehaviour
             timePlayed += Time.deltaTime;
         }
 
-        if (messageTimer > 0)
+        if (messageTimer > 0f)
         {
-            messageTimer = messageTimer - Time.deltaTime;
-            if (messageTimer <= 0) messageText.text = "";
+            messageTimer -= Time.deltaTime;
+            if (messageTimer <= 0f) ClearMessage();
         }
+    }
+
+    // The dog starts hidden at a random spawn point so every run is different
+    void PlaceDogAtRandomSpawnPoint()
+    {
+        if (dogSpawnPoints.Length == 0) return;
+
+        int index = Random.Range(0, dogSpawnPoints.Length);
+        dog.transform.position = GroundUtility.SnapToGround(dogSpawnPoints[index].position, dogGroundOffset);
     }
 
     public void CollectPart()
     {
         partsCollected++;
         UpdatePartsText();
-        PlaySound(pickupSound); //plays on every part including the third
+        PlaySound(pickupSound);
 
-        // Spawn the dog once we reach the target (only once)
+        // The dog appears once, when enough parts have been collected
         if (partsCollected >= partsForDog && !dogSpawned)
         {
             dogSpawned = true;
             dog.SetActive(true);
             PlaySound(dogSpawnSound);
-            PlaySound(pickupSound); // these sounds will play together
             ShowMessage("Oh? You hear barking! Your dog is on the island!");
             objectiveManager.CompleteObjective();
         }
-    
+
         // All parts found, but the dog hasn't been found yet
         if (partsCollected >= totalParts && !hasDog)
         {
@@ -109,7 +106,7 @@ public class GameManager : MonoBehaviour
         PlaySound(dogFoundSound);
         ShowMessage("You have reunited with your dog.");
 
-        // Dog found first, so parts are still missing
+        // The dog was found first, so some parts are still missing
         if (partsCollected < totalParts)
         {
             objectiveManager.SetText("Find the last few parts of the plane");
@@ -118,14 +115,44 @@ public class GameManager : MonoBehaviour
         CheckReadyToReturn();
     }
 
-    // Moves to "Return to the ship" only when BOTH are done
+    // Moves the objective on to "Return to the plane" only when both the dog and all parts are found
     void CheckReadyToReturn()
     {
         if (hasDog && partsCollected >= totalParts && !readyToReturn)
         {
             readyToReturn = true;
-            objectiveManager.CompleteObjective();   // objective now says "Return to the ship"
+            objectiveManager.CompleteObjective();
         }
+    }
+
+    public void WinGame()
+    {
+        state = GameState.Won;
+        objectiveManager.CompleteObjective();   // moves to "Escape!"
+        ClearMessage();                         // the win screen replaces any message
+        winScreen.Show(timePlayed, mapOpens);
+    }
+
+    public void LoseGame()
+    {
+        // The lose screen only appears once, and never after winning
+        if (state == GameState.Lost || state == GameState.Won) return;
+
+        state = GameState.Lost;
+        ClearMessage();
+        loseScreen.Show();
+    }
+
+    public void ShowMessage(string message)
+    {
+        messageText.text = message;
+        messageTimer = MessageDuration;
+    }
+
+    void ClearMessage()
+    {
+        messageText.text = "";
+        messageTimer = 0f;
     }
 
     void UpdatePartsText()
@@ -133,42 +160,12 @@ public class GameManager : MonoBehaviour
         partsText.text = "Parts: " + partsCollected + "/" + totalParts;
     }
 
-    public void ShowMessage(string message)
-    {
-        messageText.text = message;
-        messageTimer = 4f;             // show for 4 seconds
-    }
-
-    // Plays a sound once, and does nothing if no clip is assigned
+    // PlayOneShot lets sounds overlap, so quick pickups don't cut each other off
     void PlaySound(AudioClip clip)
     {
-        if (clip != null) // means a missing clip wont cause an error
+        if (clip != null)
         {
-            audioSource.PlayOneShot(clip); // this lets sounds overlap so quick pickups dont cut each other off. 
+            audioSource.PlayOneShot(clip);
         }
     }
-
-    //Condition for winning the game and displays the win screen
-    public void WinGame()
-    {
-        state = GameState.Won;
-        objectiveManager.CompleteObjective();   // moves to "Escape!"
-        messageText.text = "";                  // clear the message, the win screen replaces it
-        messageTimer = 0f;
-        winScreen.Show(timePlayed, mapOpens);
-    }
-
-    public void LoseGame()
-    {
-        Debug.Log("LoseGame called. State = " + state);
-        // Only happens once, and never after winning
-        if (state == GameState.Lost || state == GameState.Won) return;
-
-        state = GameState.Lost;
-        messageText.text = "";
-        messageTimer = 0f;
-        loseScreen.Show();
-    }
 }
-
-

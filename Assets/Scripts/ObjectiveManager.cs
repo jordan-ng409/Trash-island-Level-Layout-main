@@ -4,11 +4,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+
+// The Objective Manager shows the player's current goal. Objectives are kept in a queue so they appear
+// in the order they were added, and the next one is shown when a task is completed.
+
 public class ObjectiveManager : MonoBehaviour
 {
     public TextMeshProUGUI objectiveText;
 
-    // The queue: objectives come out in the order they were added
     Queue<string> objectives = new Queue<string>();
 
     void Awake()
@@ -21,16 +24,19 @@ public class ObjectiveManager : MonoBehaviour
         ShowCurrent();
     }
 
-    // Called by GameManager when the player finishes a task
+    // Called by GameManager when the player finishes a task.
+    // The last objective stays in the queue so there is always something to show.
     public void CompleteObjective()
     {
         if (objectives.Count > 1)
         {
-            objectives.Dequeue();   // remove the finished task
+            objectives.Dequeue();
             ShowCurrent();
         }
     }
 
+    // Shows a custom message without changing the queue, for situations the queue doesn't cover
+    // (for example, finding the dog before all the parts)
     public void SetText(string newText)
     {
         objectiveText.text = newText;
@@ -38,6 +44,6 @@ public class ObjectiveManager : MonoBehaviour
 
     void ShowCurrent()
     {
-        objectiveText.text = objectives.Peek();   // look at the front of the line
+        objectiveText.text = objectives.Peek();   // the front of the queue is the current objective
     }
 }

@@ -2,6 +2,9 @@
 
 using UnityEngine;
 
+// Makes the dog follow the player once it has been found. The dog walks when it is close
+// and runs to catch up when the player gets ahead, and it reports its speed to the Animator.
+
 public class DogFollow : MonoBehaviour
 {
     public float walkSpeed = 4f;         // speed when the dog is close to the player
@@ -42,7 +45,7 @@ public class DogFollow : MonoBehaviour
         {
             moving = true;
 
-            // Run when far away, walk when close (two distances stop it flickering)
+            // Two different distances for starting and stopping a run stop the dog flickering between gaits
             if (distance > runDistance)
                 running = true;
             else if (distance < stopRunDistance)
@@ -59,24 +62,20 @@ public class DogFollow : MonoBehaviour
             running = false;
         }
 
-        // Tell the Animator what the dog is doing
-        if (animator != null)
-        {
-            if (speedParameter != "")
-                animator.SetFloat(speedParameter, currentSpeed, 0.1f, Time.deltaTime);
+        UpdateAnimator(currentSpeed, moving);
 
-            if (walkBoolParameter != "")
-                animator.SetBool(walkBoolParameter, moving);
-        }
+        // The dog moves in a flat line, so its height is re-set to the terrain every frame
+        transform.position = GroundUtility.SnapToGround(transform.position, groundOffset, 2f, 10f);
+    }
 
-        // Keep the dog standing on the ground
-        RaycastHit hit;
-        Vector3 origin = transform.position + Vector3.up * 2f;
-        if (Physics.Raycast(origin, Vector3.down, out hit, 10f, ~0, QueryTriggerInteraction.Ignore))
-        {
-            Vector3 pos = transform.position;
-            pos.y = hit.point.y + groundOffset;
-            transform.position = pos;
-        }
+    void UpdateAnimator(float currentSpeed, bool moving)
+    {
+        if (animator == null) return;
+
+        if (!string.IsNullOrEmpty(speedParameter))
+            animator.SetFloat(speedParameter, currentSpeed, 0.1f, Time.deltaTime);
+
+        if (!string.IsNullOrEmpty(walkBoolParameter))
+            animator.SetBool(walkBoolParameter, moving);
     }
 }

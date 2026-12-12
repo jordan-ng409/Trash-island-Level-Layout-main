@@ -1,6 +1,8 @@
-// Written by Jordan Ng 
+// Written by Jordan Ng
 
 using UnityEngine;
+
+// Lets the player find the dog by touching it. The dog then starts following the player.
 
 public class DogPickup : MonoBehaviour
 {
