@@ -73,3 +73,11 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Visual Studio solution files (newer .slnx format) and Windows folder settings
+*.slnx
+desktop.ini
+
+# Unity auto-recovery scenes created after crashes
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
